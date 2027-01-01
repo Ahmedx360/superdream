@@ -19,7 +19,7 @@
     },
     ".github/workflows/source.yml": {
       "license": "MIT",
-      "sha256": "0ca5b96bf2e6d2b2ab5bd053ba0cd8a67e542b69949aa549acfd63e03fbdb064",
+      "sha256": "406b1b9cd82a2024c0f29ffb309b10793960af7f3b88b8092424c06fd1fbc152",
       "source": "tools/licensing/source.yml"
     },
     ".gitignore": {
