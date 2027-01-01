@@ -4,11 +4,24 @@
 # Signing: KEYSTORE and KEYPASS (key alias "console"). Without them a throwaway key is made.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); cd "$HERE"
-UP=$(cd .. && pwd); W=$HERE/build; mkdir -p "$W/shim"
+UP=$(cd .. && pwd); W=$HERE/build; DEPS=$W/deps; mkdir -p "$W/shim" "$DEPS"
 NDK=${ANDROID_NDK_LATEST_HOME:-${ANDROID_NDK_HOME:?Set ANDROID_NDK_HOME}}
 BIN=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin
 TOOLS=$(ls -d "${ANDROID_HOME:?Set ANDROID_HOME}"/build-tools/* | sort -V | tail -1)
 JAR=$(ls -d "$ANDROID_HOME"/platforms/android-3[4-9]*/android.jar | sort -V | head -1)
+
+# Keep the offline pack decoder and Ed25519 verifier available on Android 10+.
+# Versions are fixed; Maven Central SHA-1 sidecars detect incomplete or altered transfers.
+fetch_maven() {
+  local path="$1" name="$2" url="https://repo.maven.apache.org/maven2/$1"
+  curl -fsSL --retry 3 "$url" -o "$DEPS/$name"
+  local expected
+  expected=$(curl -fsSL --retry 3 "$url.sha1" | tr -d '[:space:]')
+  echo "$expected  $DEPS/$name" | sha1sum -c -
+}
+fetch_maven "org/brotli/dec/0.1.2/dec-0.1.2.jar" "dec-0.1.2.jar"
+fetch_maven "net/i2p/crypto/eddsa/0.3.0/eddsa-0.3.0.jar" "eddsa-0.3.0.jar"
+JAVA_CP="$JAR:$DEPS/dec-0.1.2.jar:$DEPS/eddsa-0.3.0.jar"
 
 if [ ! -d "$W/mgba-0.10.5" ]; then
   curl -fsSL https://codeload.github.com/mgba-emu/mgba/tar.gz/refs/tags/0.10.5 -o "$W/mgba.tgz"
@@ -42,8 +55,8 @@ python3 -B tools/assets.py "$UP" "$(find "$W/sample" -name '*.gba')" "$W/mgba-0.
 "$TOOLS/aapt2" compile --dir res -o "$W/res.zip"
 "$TOOLS/aapt2" link -I "$JAR" --manifest AndroidManifest.xml -A assets -0 webp \
   --min-sdk-version 29 --target-sdk-version 34 -o "$W/base.apk" "$W/res.zip"
-javac -nowarn --release 8 -cp "$JAR" -d "$W/classes" java/app/console/*.java
-"$TOOLS/d8" --min-api 29 --lib "$JAR" --output "$W/apk" $(find "$W/classes" -name '*.class')
+javac -nowarn --release 8 -cp "$JAVA_CP" -d "$W/classes" java/app/console/*.java
+"$TOOLS/d8" --min-api 29 --lib "$JAR" --output "$W/apk" "$DEPS/dec-0.1.2.jar" "$DEPS/eddsa-0.3.0.jar" $(find "$W/classes" -name '*.class')
 (cd "$W/apk" && zip -qr ../base.apk classes.dex lib)
 rm -f "$W/aligned.apk" "$W/Console.apk"
 "$TOOLS/zipalign" -p 4 "$W/base.apk" "$W/aligned.apk"

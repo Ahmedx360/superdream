@@ -2,6 +2,7 @@
 #include <jni.h>
 #include <pthread.h>
 #include "GameCore.h"
+#include "GameRead.h"
 
 // The driver allows one owner at a time. Java calls arrive from the emulation, audio and UI threads.
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
@@ -68,4 +69,26 @@ FN(jboolean, restore)(JNIEnv *e, jclass c, jbyteArray a) {
   pthread_mutex_unlock(&lock);
   (*e)->ReleaseByteArrayElements(e, a, p, JNI_ABORT);
   return ok;
+}
+
+/** Read the size of one copied GBA memory area. Non-GBA cartridges report zero. */
+FN(jint, memorySize)(JNIEnv *e, jclass c, jint area) {
+  if (area < GameWorkRAM || area > GameSaveData) return 0;
+  pthread_mutex_lock(&lock);
+  size_t size = gameReadSize((GameReadArea) area);
+  pthread_mutex_unlock(&lock);
+  return size > 0x7fffffffU ? 0 : (jint) size;
+}
+/** Copy RAM into a Java-owned array; no pointer into the emulator is retained. */
+FN(jboolean, copyMemory)(JNIEnv *e, jclass c, jint area, jint offset, jbyteArray destination) {
+  if (area < GameWorkRAM || area > GameSaveData || offset < 0 || !destination) return JNI_FALSE;
+  jsize length = (*e)->GetArrayLength(e, destination);
+  if (length < 0) return JNI_FALSE;
+  jbyte *bytes = (*e)->GetByteArrayElements(e, destination, 0);
+  if (!bytes) return JNI_FALSE;
+  pthread_mutex_lock(&lock);
+  bool ok = gameReadCopy((GameReadArea) area, (size_t) offset, bytes, (size_t) length);
+  pthread_mutex_unlock(&lock);
+  (*e)->ReleaseByteArrayElements(e, destination, bytes, ok ? 0 : JNI_ABORT);
+  return ok ? JNI_TRUE : JNI_FALSE;
 }

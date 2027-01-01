@@ -19,7 +19,7 @@
     },
     ".github/workflows/android.yml": {
       "license": "MIT",
-      "sha256": "202cd64af5d26d39892712a8e2b4d2a4643f95641b440fa5900e07c7cf4b6f53",
+      "sha256": "06dfb32f1484c8be2cb38e52288477959031b3af0123d78c166b5db10a0e4dcf",
       "source": ".github/workflows/android.yml"
     },
     ".github/workflows/release.yml": {
@@ -114,22 +114,22 @@
     },
     "android/AndroidManifest.xml": {
       "license": "MIT",
-      "sha256": "b9955d0f7f28d6162f50e3671088320825599d580e9aacab896c09760a0cb11d",
+      "sha256": "344be88d1840cd3be7bcbc8daffc62460fb1b957fa8a0cef04981c774eecc05f",
       "source": "android/AndroidManifest.xml"
     },
     "android/README.md": {
       "license": "MIT",
-      "sha256": "7932f962cde163854b9d18805ec68580f9c7298a77016571cb2a388161898620",
+      "sha256": "f4ad95b36e66bd821ed24823160f54d156b2246cc5badeb8443c5aa256a2bd94",
       "source": "android/README.md"
     },
     "android/build.sh": {
       "license": "MIT",
-      "sha256": "6081a1b8d0880a6a0511318ef1c4f560aec907782b59b1d6670d15d7181610d9",
+      "sha256": "36fa176c30dc8ad06bae713bc1668fb8f55d0a0b0f991d846d64011e79b1fe73",
       "source": "android/build.sh"
     },
     "android/java/app/console/Core.java": {
       "license": "MIT",
-      "sha256": "f59b6b5c074d889b70a1def06decab38e0674ed4080390bf01e93356b79dd600",
+      "sha256": "29061c4717155340b15da502a5000616d464d3ce2b8d14b0ee7c00d216affe08",
       "source": "android/java/app/console/Core.java"
     },
     "android/java/app/console/Deck.java": {
@@ -137,9 +137,29 @@
       "sha256": "a06b5f3cbc2820fbb8f29e6722930f3b81c4f6e5ba4fdc736ce5504c5d4d05cd",
       "source": "android/java/app/console/Deck.java"
     },
+    "android/java/app/console/EnhancedPackStore.java": {
+      "license": "MIT",
+      "sha256": "9226157d3c4ce51d6a39dc50d9f6b56266779b2cabc82a72d2fca6cc3521339d",
+      "source": "android/java/app/console/EnhancedPackStore.java"
+    },
+    "android/java/app/console/EnhancedPreviewActivity.java": {
+      "license": "MIT",
+      "sha256": "018f80bcb7b6c274f273a3f78405fc5b43e4d9349e03ecf20860fcabb923e24a",
+      "source": "android/java/app/console/EnhancedPreviewActivity.java"
+    },
+    "android/java/app/console/EnhancedSceneView.java": {
+      "license": "MIT",
+      "sha256": "186c9631670bc88b0c85a758f6baba7a2bb543b2ead9f3c67fbd284b5e7f5afb",
+      "source": "android/java/app/console/EnhancedSceneView.java"
+    },
+    "android/java/app/console/GraphicsPackUpdater.java": {
+      "license": "MIT",
+      "sha256": "761f891e68dd9beb3c9fc55ab4ec92217a6067c58f7cd71fe989df55a55bc3e9",
+      "source": "android/java/app/console/GraphicsPackUpdater.java"
+    },
     "android/java/app/console/MainActivity.java": {
       "license": "MIT",
-      "sha256": "b4bd79ec08edaa0ccc36660f10a8d6abc7c038c3ac89da9bf30e4d2b4494d4c4",
+      "sha256": "3fd60b56780e14193e8e681109f84241e26a271b8e7630abd6ee31454fcdc978",
       "source": "android/java/app/console/MainActivity.java"
     },
     "android/java/app/console/Player.java": {
@@ -159,7 +179,7 @@
     },
     "android/jni/bridge.c": {
       "license": "MIT",
-      "sha256": "f87921d6acfed0e9eda5731522c25c195286ab0c375e604b93d37756790c1994",
+      "sha256": "1aaf1a288b0407239babf8b4a74f812c7784fe56e6942b0a251d91a55a3e6eae",
       "source": "android/jni/bridge.c"
     },
     "android/jni/driver.c": {
