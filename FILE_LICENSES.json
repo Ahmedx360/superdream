@@ -19,12 +19,12 @@
     },
     ".github/workflows/release.yml": {
       "license": "MIT",
-      "sha256": "99ab0c43c0316e3e5aa494e153ecf6371b37c2f7db654b1023d7842b2d8ce75c",
+      "sha256": "0f445419fe45c9728bee35c6ae06dd6d8ab709ff2b702c4321c88e3e0d9d932f",
       "source": ".github/workflows/release.yml"
     },
     ".github/workflows/source.yml": {
       "license": "MIT",
-      "sha256": "406b1b9cd82a2024c0f29ffb309b10793960af7f3b88b8092424c06fd1fbc152",
+      "sha256": "8b75dba6afd0bfb6fd0e0a6fde4656d650251443667f0dd9b76b3d18525decfa",
       "source": "tools/licensing/source.yml"
     },
     ".github/workflows/website.yml": {
@@ -79,7 +79,7 @@
     },
     "README.md": {
       "license": "MIT",
-      "sha256": "dacdbcb0434946c713997b090fa0b3c4797df14c1ec8dfa2c58e96cbaeab7058",
+      "sha256": "674b7003af3596e4c900f4b42d350aea1f8c31cf6e72f5eb9c8273867997894f",
       "source": "README.md"
     },
     "RELEASE.md": {
@@ -5549,7 +5549,7 @@
     },
     "tools/release_ipa.py": {
       "license": "MIT",
-      "sha256": "affd31fa1f31a579f939320d9e7e612ffb6f27c35f0d122a484ca1afdf20cfc8",
+      "sha256": "c65200476c2a235e650d84749a61742ee74f3e054411a75a2f5fbd052049d52d",
       "source": "tools/release_ipa.py"
     },
     "website/.gitignore": {
@@ -5559,13 +5559,18 @@
     },
     "website/README.md": {
       "license": "MIT",
-      "sha256": "447ab2c91f66a5e107deffd2a95d4c385a3a0eabcfb22db96088b97ca8b6476a",
+      "sha256": "7e48f1cb461baf7a6a4f9bedf475ee25c70b77a1a027df6bed47d93b9fa676d1",
       "source": "website/README.md"
     },
     "website/build.mjs": {
       "license": "MIT",
-      "sha256": "a9e79b0790ccdb7f64372be84cf2993efce4eaa8db74da6915f5d903d9178cb3",
+      "sha256": "42125d62fd538af3f6b1886f3600a481e098962dfc7da5d0e8e77483e9a4220b",
       "source": "website/build.mjs"
+    },
+    "website/latest.test.mjs": {
+      "license": "MIT",
+      "sha256": "b8064ac0805baa150c7348a472cedabeb35aef68e500bae43d94049fd5cae247",
+      "source": "website/latest.test.mjs"
     },
     "website/package-lock.json": {
       "license": "MIT",
@@ -5584,7 +5589,7 @@
     },
     "website/public/device.js": {
       "license": "MIT",
-      "sha256": "de41174f95649d496a059cd62789a91e55530295cbc84c667e4fba12031f6600",
+      "sha256": "18201de5129f821d24fa8cc2e0b5e45594409d41120ce4bff049118c78d584c8",
       "source": "website/public/device.js"
     },
     "website/public/drivers.png": {
@@ -5604,18 +5609,23 @@
     },
     "website/public/install.css": {
       "license": "MIT",
-      "sha256": "881ac0a4ee7dd7e0f8d59d27306044c2d50bccfabf9deb7c46228f7c25364803",
+      "sha256": "efbd331400b620f4f9632f33f61d8f57132a49ddef4bc505ba356e80134b3924",
       "source": "website/public/install.css"
     },
     "website/public/install.html": {
       "license": "MIT",
-      "sha256": "e99428d8088bcff1ed607c534449d2be7929b90ce132c4cbec1e5a9ba559e19d",
+      "sha256": "b5d745a251587ecbf2c0d1b9f0110c34167122900295ebd6a9bafa0a8e63ae5e",
       "source": "website/public/install.html"
     },
     "website/public/install.js": {
       "license": "MIT",
-      "sha256": "0245e4b3129480a1515d48e60b6efc4bf0481d9a7ff927cd21cbe5d84649c50c",
+      "sha256": "f41cd8b627f75e6cdeb357a91feaa015ca22d0be3867e7b4ef43d27ec325807b",
       "source": "website/public/install.js"
+    },
+    "website/public/latest.mjs": {
+      "license": "MIT",
+      "sha256": "d48224913b10291304336ddfd4148eac0e3d8eea39ae01f3fe02ace621f119c4",
+      "source": "website/public/latest.mjs"
     },
     "website/public/library.jpg": {
       "license": "LicenseRef-UI-Screenshot",
@@ -5629,7 +5639,7 @@
     },
     "website/public/sky.js": {
       "license": "MIT",
-      "sha256": "71a5bc81746353d188ed79c7159866c078583dc2efa9c99a8af5f9cdc3e5a5fe",
+      "sha256": "eaa55bd67120273f79649885ba45fe04f50ac4f408646626d7e97429935cf7c6",
       "source": "website/public/sky.js"
     },
     "website/public/style.css": {

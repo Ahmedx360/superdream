@@ -103,7 +103,7 @@ def notes(tag, minimum, ipa, source, commit):
     return (
         f"<!-- min-ios={minimum} -->\n"
         f"superdream {tag[5:]} for iPhone requires iOS {minimum} or later.\n\n"
-        f"Download {ipa} and sign it with your sideloading tool. "
+        f"Download {ipa} and follow the illustrated guide at https://superdream.app/install. "
         "Keep the app installed and reuse your Apple Account and bundle identifier when updating.\n\n"
         f"{source} contains the matching source, licenses and rebuild instructions "
         f"(DEPENDENCY_REBUILD.md) for commit {commit}.\n"
