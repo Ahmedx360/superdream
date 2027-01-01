@@ -4884,7 +4884,7 @@
     },
     "ios/Packages/Emerald/Sources/TrainerCardHUD.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "01a0e367a047700bf59b67ff9675503b948ce6aaf9c5fa84eac0545f3439623e",
+      "sha256": "9a4ed4f85d6024cd86fc4eb981cc209f2188b7952852312dd97a1a30a231f626",
       "source": "ios/Packages/Emerald/Sources/TrainerCardHUD.swift"
     },
     "ios/Packages/Emerald/Sources/TrainerHill.c": {
