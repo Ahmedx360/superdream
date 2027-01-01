@@ -2,6 +2,5 @@
   "name": "superdream-site",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
-  "routes": [{ "pattern": "superdream.app/*", "zone_name": "superdream.app" }],
   "assets": { "directory": "./dist" }
 }
