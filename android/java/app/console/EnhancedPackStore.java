@@ -195,7 +195,7 @@ final class EnhancedPackStore {
                 .append(entry.bytes).append(",\"sha256\":\"").append(entry.sha).append("\"}");
         }
         canonical.append("},\"revision\":\"").append(revision).append("\",\"version\":1}");
-        String actual = hex(digest("SHA-256", canonical.toString().getBytes(java.nio.charset.StandardCharsets.US_ASCII)));
+        String actual = hex(digest("SHA-256", canonical.toString().getBytes(java.nio.charset.StandardCharsets.US_ASCII)).digest());
         if (!actual.equals(expected)) throw new IOException("The base graphics generation hash is invalid.");
     }
 
