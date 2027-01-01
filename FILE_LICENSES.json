@@ -1284,7 +1284,7 @@
     },
     "ios/Packages/Emerald/Sources/App.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "f1c7d61c600ca92d84b3086da3a3e0e3eb3b5b3e284127816f6a7c25fa508210",
+      "sha256": "cec0e208501ce391206ed4622a458a6003b10f83edc1b9dcef733e11ed351507",
       "source": "ios/Packages/Emerald/Sources/App.swift"
     },
     "ios/Packages/Emerald/Sources/Apprentice.h": {
@@ -4824,7 +4824,7 @@
     },
     "ios/Packages/Emerald/Sources/TouchControls.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "4e55bb84a0363a293973357b49959f610050c56d3b15e78834bd5a9e8418fc30",
+      "sha256": "65549d0ccbe364bfa30916167f7017d93785dd7810233963b0bdfbe12d8aa966",
       "source": "ios/Packages/Emerald/Sources/TouchControls.swift"
     },
     "ios/Packages/Emerald/Sources/TouchInk.swift": {
@@ -4834,12 +4834,12 @@
     },
     "ios/Packages/Emerald/Sources/TouchLayout.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "aaca8098dd1a2b0f0b4d277bc1f4a1d4c04b5d23371a1851dc2acaa5d27676e0",
+      "sha256": "b90197af5e81549c62da316e32afbf15c85b19c3d44c20a6ee43553fdbb0d64a",
       "source": "ios/Packages/Emerald/Sources/TouchLayout.swift"
     },
     "ios/Packages/Emerald/Sources/TouchPilot.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "0ab32845be4c12ce323d39734ddb6f8cd20b56c79eb6bb9c4a05c3b94b14d8a2",
+      "sha256": "077d943e9eb53a917721291c99264c87ef8d9a309be10c731be6f020f15aec9b",
       "source": "ios/Packages/Emerald/Sources/TouchPilot.swift"
     },
     "ios/Packages/Emerald/Sources/TouchReader.c": {
