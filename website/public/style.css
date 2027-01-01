@@ -129,37 +129,6 @@ video {
   opacity: 0;
   pointer-events: none;
 }
-dialog {
-  color: white;
-  width: min(92%, 460px);
-  background: #251c4d;
-  border: 1px solid #8a76ca;
-  padding: 32px;
-  border-radius: 26px;
-}
-dialog::backdrop {
-  background: #08051bd9;
-  backdrop-filter: blur(10px);
-}
-.close {
-  position: absolute;
-  right: 18px;
-  top: 8px;
-  font-size: 30px;
-  font-weight: 400;
-}
-dialog p,
-ol {
-  line-height: 1.5;
-  color: #ded8fa;
-}
-li {
-  padding: 4px;
-}
-dialog a {
-  display: inline-flex;
-  margin: 10px 12px 0 0;
-}
 .actions {
   gap: 15px;
   z-index: 1;
@@ -173,17 +142,17 @@ dialog a {
   justify-content: center;
   white-space: nowrap;
 }
-.actions a {
+.actions a:not(.cta) {
   background: #161724;
   border: 1px solid #ffffff54;
   box-shadow: 0 3px #06060c;
 }
-.actions a:first-of-type {
+.actions a[aria-label="Join Discord"] {
   background: #6553e9;
   border-color: #9689ff;
   box-shadow: 0 3px #392a96;
 }
-.actions a:hover {
+.actions a:not(.cta):hover {
   filter: brightness(1.2);
   color: white;
 }

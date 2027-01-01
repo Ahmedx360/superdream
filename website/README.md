@@ -42,3 +42,18 @@ after a successful build with the correct Cloudflare account selected.
 
 Update the changed source entries in [the license inventory](../FILE_LICENSES.json)
 and run `python3 -B tools/check_source.py` from the repository root before pushing.
+
+## Install guide
+
+The home page links to `/install`. Share `/install#windows`, `/install#mac` or
+`/install#xcode` to select a method. The guide checks public GitHub releases
+without credentials. It links the first published app tag with a matching
+uploaded IPA, including prereleases. If no IPA is public it offers the Xcode
+route. If GitHub is unavailable, it links to Releases for manual selection.
+
+Screenshots illustrate the installation steps. The Windows prerequisites and
+example signing windows show [Sideloadly](https://sideloadly.io/) and the Code
+menu shows [GitHub](https://github.com/achimala/superdream). Third-party
+interfaces and marks belong to their respective owners. The library capture
+comes from a clean iPhone simulator with no games, accounts or saves. These
+screenshots are excluded from the website code's MIT grant.
