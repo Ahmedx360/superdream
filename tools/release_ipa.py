@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ios/Console"))
@@ -43,6 +43,13 @@ def check_info(info):
             raise ValueError(f"{key}: expected {value}, got {info.get(key)}")
 
 
+def write_resource(archive, name, data):
+    # ZipFile.writestr defaults to owner-only access for generated files.
+    entry = ZipInfo(name)
+    entry.external_attr = 0o100644 << 16
+    archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
+
+
 def package(app, tag, out):
     validate(ROOT)
     subprocess.run(["git", "diff", "--exit-code", "HEAD", "--stat"], cwd=ROOT, check=True)
@@ -73,14 +80,14 @@ def package(app, tag, out):
                 raise ValueError(f"Unexpected app content: {rel}")
             if path.is_file() and rel != "Info.plist":
                 archive.write(path, prefix + rel)
-        archive.writestr(prefix + "Info.plist", plistlib.dumps(info, fmt=plistlib.FMT_BINARY))
+        write_resource(archive, prefix + "Info.plist", plistlib.dumps(info, fmt=plistlib.FMT_BINARY))
         for path in files:
             if path.startswith(("notices/", "LICENSES/")) or Path(path).name in {
                 "LICENSE", "LICENSING.md", "DEPENDENCY_NOTICES.md", "DEPENDENCY_REBUILD.md",
                 "THIRD_PARTY_NOTICES.md", "TRADEMARKS.md",
             }:
                 archive.write(ROOT / path, prefix + "Licenses/" + path)
-        archive.writestr(prefix + "Licenses/Source.txt",
+        write_resource(archive, prefix + "Licenses/Source.txt",
                          f"Source and relink instructions for {commit}:\n"
                          f"https://github.com/achimala/superdream/releases/download/{tag}/{source.name}\n")
     with ZipFile(ipa) as archive:

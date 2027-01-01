@@ -5509,7 +5509,7 @@
     },
     "tools/release_ipa.py": {
       "license": "MIT",
-      "sha256": "e82332faf6a7610f8e9cfd8c57ed61b1dc5062485819988cf4a35082eaedb5d6",
+      "sha256": "affd31fa1f31a579f939320d9e7e612ffb6f27c35f0d122a484ca1afdf20cfc8",
       "source": "tools/release_ipa.py"
     }
   },
