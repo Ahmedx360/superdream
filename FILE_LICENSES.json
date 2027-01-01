@@ -2474,7 +2474,7 @@
     },
     "ios/Packages/Emerald/Sources/Game.h": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "d3441f5a6868efb51816c4cc1a6119f46c281769fef837be2d12edadec3614db",
+      "sha256": "9cad2b1f06772bb86951e30007760368fe94a86a36b06e40991164f33ea7305f",
       "source": "ios/Packages/Emerald/Sources/Game.h"
     },
     "ios/Packages/Emerald/Sources/GameCorner.c": {
@@ -2564,12 +2564,12 @@
     },
     "ios/Packages/Emerald/Sources/Grove.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "4822779263ca88b8019c4882030264c61c2527227b33cc355240e10cf5187f94",
+      "sha256": "2e18de322cb82759381562edf6ba1e02ddc47cac419220b18fe3f9cf1bb53571",
       "source": "ios/Packages/Emerald/Sources/Grove.swift"
     },
     "ios/Packages/Emerald/Sources/GroveLook.h": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "fd9b6596c188a497f96e4f5490453ed712cca3032172deae92bbe86d0fd6fa61",
+      "sha256": "17a71ab0203f2cffc62b443011b94dd6336bd73d8aa87397f2f18c16a5bd4e8d",
       "source": "ios/Packages/Emerald/Sources/GroveLook.h"
     },
     "ios/Packages/Emerald/Sources/GroveTransform.metal": {
@@ -4319,7 +4319,7 @@
     },
     "ios/Packages/Emerald/Sources/Region.c": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "9d3bc1f9e42c4a475c99886bd7d3334fc3e4a913fb7f0323e7a084dbfc50eb9d",
+      "sha256": "0c1fbcae06ceebd7b08d814da83958ca74d549c81ad7756ededbd6df871bf314",
       "source": "ios/Packages/Emerald/Sources/Region.c"
     },
     "ios/Packages/Emerald/Sources/Region.swift": {
