@@ -62,7 +62,10 @@ final class EnhancedPackStore {
         JSONObject pointer = readPointer(appFiles, revision);
         if (pointer == null) return null;
         String generation = pointer.optString("generation", "");
-        return generation.matches("[0-9a-f]{64}") ? generation : null;
+        if (!generation.matches("[0-9a-f]{64}")) return null;
+        File root = new File(new File(new File(appFiles, "Packs"), revision), "generations/" + generation);
+        return new File(root, "scene.json").isFile() && new File(root, "scene.bin").isFile()
+            ? generation : null;
     }
 
     static int activeVersion(File appFiles, String revision) {
