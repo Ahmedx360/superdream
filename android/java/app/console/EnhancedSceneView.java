@@ -32,7 +32,7 @@ final class EnhancedSceneView extends GLSurfaceView {
     EnhancedSceneView(Context context, File root, ErrorListener errors) {
         super(context);
         setEGLContextClientVersion(3);
-        setEGLConfigChooser(8, 8, 8, 8, 24, 8);
+        setEGLConfigChooser(8, 8, 8, 8, 16, 0);
         setPreserveEGLContextOnPause(true);
         scene = new SceneRenderer(root, errors);
         setRenderer(scene);
@@ -231,6 +231,7 @@ final class EnhancedSceneView extends GLSurfaceView {
                         }
                     }
                 }
+                GLES30.glGenerateMipmap(GLES30.GL_TEXTURE_2D);
             }
         }
 
