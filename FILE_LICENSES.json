@@ -1389,7 +1389,7 @@
     },
     "ios/Packages/Emerald/Sources/Bag.c": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "13167098b0e20a68af41e075f02c436e3b349275a1c5a5abfee7ecef8c9f0932",
+      "sha256": "70044b74c9ce2a8e938b02b792c964c7ccb0be1f9668f9456485849008564e5f",
       "source": "ios/Packages/Emerald/Sources/Bag.c"
     },
     "ios/Packages/Emerald/Sources/Bag.h": {
@@ -1474,7 +1474,7 @@
     },
     "ios/Packages/Emerald/Sources/BattleReader.h": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "45073024df613a912047b5bd91e7a2b193e9b11051f19c708ddfd681b943a218",
+      "sha256": "8b2898b0eacd2866aef76d23640bd207dfe81edeb7341293e1c66e66c24f36b0",
       "source": "ios/Packages/Emerald/Sources/BattleReader.h"
     },
     "ios/Packages/Emerald/Sources/BattleStage.c": {
@@ -4114,7 +4114,7 @@
     },
     "ios/Packages/Emerald/Sources/Party.c": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "c95a7a3cb87eebf9d5ef03671ed7e89d463fb405fad59f75b1938b1951757835",
+      "sha256": "fcf73b0dec3694007ce6d0ba45e99ed4607e2e095077c5adee2f06f9c5959a1a",
       "source": "ios/Packages/Emerald/Sources/Party.c"
     },
     "ios/Packages/Emerald/Sources/PartyHUD.swift": {
