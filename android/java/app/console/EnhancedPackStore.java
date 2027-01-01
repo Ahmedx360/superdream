@@ -13,6 +13,8 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
@@ -151,8 +153,11 @@ final class EnhancedPackStore {
                 out.write(("{\"generation\":\"" + generation + "\"}").getBytes("UTF-8"));
                 out.getFD().sync();
             }
-            if (pointer.exists() && !pointer.delete()) throw new IOException("Couldn't replace the active graphics pointer.");
-            if (!draft.renameTo(pointer)) throw new IOException("Couldn't activate the imported graphics pack.");
+            try {
+                Files.move(draft.toPath(), pointer.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (java.nio.file.AtomicMoveNotSupportedException e) {
+                Files.move(draft.toPath(), pointer.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
             published = true;
             return destination;
         } catch (JSONException e) {
