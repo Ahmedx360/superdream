@@ -67,7 +67,11 @@ final class EnhancedSceneView extends GLSurfaceView {
             }
             return true;
         }
-        if (action == MotionEvent.ACTION_POINTER_UP) { lastSpan = 0; pinching = false; return true; }
+        if (action == MotionEvent.ACTION_POINTER_UP) {
+            int remaining = e.getActionIndex() == 0 ? 1 : 0;
+            if (remaining < e.getPointerCount()) { lastX = e.getX(remaining); lastY = e.getY(remaining); }
+            lastSpan = 0; pinching = false; return true;
+        }
         if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
             pinching = false; performClick(); return true;
         }
@@ -126,6 +130,7 @@ final class EnhancedSceneView extends GLSurfaceView {
 
         @Override public void onSurfaceCreated(javax.microedition.khronos.opengles.GL10 unused,
                                                javax.microedition.khronos.egl.EGLConfig config) {
+            chunks.clear(); loaded = false; failed = false; meshBuffer = 0;
             GLES30.glClearColor(0.08f, 0.12f, 0.17f, 1);
             GLES30.glEnable(GLES30.GL_DEPTH_TEST);
             GLES30.glDepthFunc(GLES30.GL_LEQUAL);
@@ -164,7 +169,7 @@ final class EnhancedSceneView extends GLSurfaceView {
             for (int i = 0; i < items.length(); i++) {
                 JSONObject item = items.getJSONObject(i);
                 Chunk c = new Chunk(item);
-                long vertexEnd = (long)c.vertex + (long)c.stride * c.poses;
+                long vertexEnd = c.vertex + (long)c.stride * c.poses;
                 long indexEnd = (long)c.start + (long)c.count * 4;
                 if (c.vertex < 0 || c.stride < STRIDE || c.stride % STRIDE != 0
                     || c.poses < 1 || vertexEnd > raw.length || c.start < 0
@@ -211,8 +216,10 @@ final class EnhancedSceneView extends GLSurfaceView {
                 GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_MAG_FILTER, GLES30.GL_LINEAR);
                 GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_S, GLES30.GL_REPEAT);
                 GLES30.glTexParameteri(GLES30.GL_TEXTURE_2D, GLES30.GL_TEXTURE_WRAP_T, GLES30.GL_REPEAT);
+                ByteBuffer white = ByteBuffer.allocateDirect(4).order(ByteOrder.nativeOrder());
+                white.put(new byte[] {(byte)255,(byte)255,(byte)255,(byte)255}).position(0);
                 GLES30.glTexImage2D(GLES30.GL_TEXTURE_2D, 0, GLES30.GL_RGBA, 1, 1, 0, GLES30.GL_RGBA,
-                    GLES30.GL_UNSIGNED_BYTE, ByteBuffer.wrap(new byte[] {(byte)255,(byte)255,(byte)255,(byte)255}));
+                    GLES30.GL_UNSIGNED_BYTE, white);
                 if (id > 0) {
                     File image = new File(root, "t" + id + ".png");
                     if (image.isFile()) {
@@ -259,9 +266,9 @@ final class EnhancedSceneView extends GLSurfaceView {
                 // Draw the authored static world on Android; never fake animated actors.
                 if (c.actor != 0) continue;
                 GLES30.glVertexAttribPointer(0, 3, GLES30.GL_SHORT, false, STRIDE, (long)c.vertex);
-                GLES30.glVertexAttribPointer(1, 2, GLES30.GL_SHORT, false, STRIDE, (long)c.vertex + 6);
-                GLES30.glVertexAttribPointer(2, 3, GLES30.GL_UNSIGNED_BYTE, false, STRIDE, (long)c.vertex + 10);
-                GLES30.glVertexAttribPointer(3, 3, GLES30.GL_UNSIGNED_BYTE, true, STRIDE, (long)c.vertex + 14);
+                GLES30.glVertexAttribPointer(1, 2, GLES30.GL_SHORT, false, STRIDE, c.vertex + 6);
+                GLES30.glVertexAttribPointer(2, 3, GLES30.GL_UNSIGNED_BYTE, false, STRIDE, c.vertex + 10);
+                GLES30.glVertexAttribPointer(3, 3, GLES30.GL_UNSIGNED_BYTE, true, STRIDE, c.vertex + 14);
                 int tex = c.tex > 0 && c.tex < textures.length ? c.tex : 0;
                 GLES30.glActiveTexture(GLES30.GL_TEXTURE0);
                 GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, textures[tex]);
