@@ -265,7 +265,7 @@ final class EnhancedSceneView extends GLSurfaceView {
                 // Actor chunks require the Emerald live-pose, rig and skinning system.
                 // Draw the authored static world on Android; never fake animated actors.
                 if (c.actor != 0) continue;
-                GLES30.glVertexAttribPointer(0, 3, GLES30.GL_SHORT, false, STRIDE, (long)c.vertex);
+                GLES30.glVertexAttribPointer(0, 3, GLES30.GL_SHORT, false, STRIDE, c.vertex);
                 GLES30.glVertexAttribPointer(1, 2, GLES30.GL_SHORT, false, STRIDE, c.vertex + 6);
                 GLES30.glVertexAttribPointer(2, 3, GLES30.GL_UNSIGNED_BYTE, false, STRIDE, c.vertex + 10);
                 GLES30.glVertexAttribPointer(3, 3, GLES30.GL_UNSIGNED_BYTE, true, STRIDE, c.vertex + 14);
