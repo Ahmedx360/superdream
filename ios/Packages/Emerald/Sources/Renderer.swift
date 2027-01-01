@@ -1168,9 +1168,14 @@ final class Renderer {
       enc.setFragmentTexture(town.maps.count > 1 ? town.maps[1] : bake, index: 4)
       enc.setFragmentTexture(rescue?.probes ?? town.probes, index: 3)
     }
-    var identity = matrix_identity_float4x4
-    enc.setVertexBytes(&identity, length: 64, index: 5)
-    enc.setVertexBuffer(town.vertices, offset: 0, index: 4)
+    // Grove.draw reuses slots 4 and 5 for leaf centers and UInt16 tree IDs.
+    // Switching pipelines leaves those bindings in place, even for unskinned terrain.
+    func bindFieldSkinDefaults() {
+      var identity = matrix_identity_float4x4
+      enc.setVertexBuffer(town.vertices, offset: 0, index: 4)
+      enc.setVertexBytes(&identity, length: MemoryLayout<simd_float4x4>.stride, index: 5)
+    }
+    bindFieldSkinDefaults()
     let c = (casting ? frame.common.light : frame.common.clip).transpose
     let planes = [c[3] + c[0], c[3] - c[0], c[3] + c[1], c[3] - c[1]] + (casting ? [] : [c[2]])
     if useRegions {
@@ -1277,6 +1282,7 @@ final class Renderer {
           grove.draw(enc, part.veil == 0 || casting ? strokes : veiled!, offset: offset, veil: part.veil, flip: turning ? transform : nil, eye: V3(frame.common.eye.x, frame.common.eye.y, frame.common.eye.z), player: V2(frame.common.player.x, frame.common.player.y),
             planes: planes, sun: sunMap, casting: casting, clipZ: offset.y - 0.5...offset.y + height + 0.2)
           enc.setRenderPipelineState(cutting)
+          bindFieldSkinDefaults()
           whole = false
           afloat = false
         }
@@ -1289,6 +1295,7 @@ final class Renderer {
       meadow.draw(enc, strokes, offset: o, veil: 0, flip: turning ? transform : nil, eye: V3(frame.common.eye.x, frame.common.eye.y, frame.common.eye.z), player: V2(frame.common.player.x, frame.common.player.y),
         planes: planes, sun: sunMap, casting: casting, clipZ: o.y - 1...o.y + 60)
       enc.setRenderPipelineState(cutting)
+      bindFieldSkinDefaults()
       whole = false
       afloat = false
     }

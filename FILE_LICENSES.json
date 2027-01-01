@@ -4339,7 +4339,7 @@
     },
     "ios/Packages/Emerald/Sources/Renderer.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "da127696b793accffe6eb7e976c58daaa7eb9682426c9a8698e26e8dd168a3e7",
+      "sha256": "c80a6f4e729c1d58723152c3dfc124d0353339af6e7f03af310f93948f3a3262",
       "source": "ios/Packages/Emerald/Sources/Renderer.swift"
     },
     "ios/Packages/Emerald/Sources/RescueRig.swift": {
