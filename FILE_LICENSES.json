@@ -2569,7 +2569,7 @@
     },
     "ios/Packages/Emerald/Sources/GroveLook.h": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "fd9b6596c188a497f96e4f5490453ed712cca3032172deae92bbe86d0fd6fa61",
+      "sha256": "17a71ab0203f2cffc62b443011b94dd6336bd73d8aa87397f2f18c16a5bd4e8d",
       "source": "ios/Packages/Emerald/Sources/GroveLook.h"
     },
     "ios/Packages/Emerald/Sources/GroveTransform.metal": {
