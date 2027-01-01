@@ -295,6 +295,8 @@ final class EnhancedPackStore {
                 block = body;
             } else if (mode == 1) {
                 block = brotli(body, wanted);
+            } else if (mode == 20) {
+                block = undoDelta(brotli(body, wanted), wanted);
             } else {
                 throw new IOException("A compact binary member uses an unknown encoding.");
             }
@@ -303,6 +305,31 @@ final class EnhancedPackStore {
             remaining -= wanted;
         }
         if (consumed != stored) throw new IOException("A compact binary member contains trailing data.");
+    }
+
+    /** Undo the 20-lane byte-plane delta filter used by compact .bin frames. */
+    private static byte[] undoDelta(byte[] filtered, int expected) throws IOException {
+        final int width = 20;
+        if (filtered.length != expected) {
+            throw new IOException("A delta-compressed binary frame has the wrong size.");
+        }
+        int end = expected / width * width;
+        int rows = end / width;
+        byte[] output = new byte[expected];
+        for (int lane = 0; lane < width; lane++) {
+            int previous = 0;
+            int start = lane * rows;
+            for (int row = 0; row < rows; row++) {
+                int delta = filtered[start + row] & 255;
+                int value = (previous + delta) & 255;
+                output[row * width + lane] = (byte) value;
+                previous = value;
+            }
+        }
+        if (expected > end) {
+            System.arraycopy(filtered, end, output, end, expected - end);
+        }
+        return output;
     }
 
     private static byte[] brotli(byte[] compressed, int expected) throws IOException {
