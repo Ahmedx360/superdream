@@ -1,6 +1,7 @@
 package app.console;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -22,6 +23,12 @@ public final class EnhancedPreviewActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         String revision = getIntent().getStringExtra("revision");
+        ActivityManager manager = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+        if (manager == null || manager.getDeviceConfigurationInfo().reqGlEsVersion < 0x00030000) {
+            Toast.makeText(this, "This device does not support OpenGL ES 3.0.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         File root = EnhancedPackStore.activeRoot(getFilesDir(), revision);
         if (root == null) {
             Toast.makeText(this, "Import a matching Emerald graphics pack first.", Toast.LENGTH_LONG).show();
