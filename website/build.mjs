@@ -35,6 +35,15 @@ await mkdir("dist");
 for (const [name, data] of files) await writeFile("dist/" + name, data);
 for (const name of [
   "index.html",
+  "install.js",
+  "install.html",
+  "install.css",
+  "github.png",
+  "windows.png",
+  "drivers.png",
+  "sideload.png",
+  "library.jpg",
+
   "style.css",
   "sky.js",
   "device.js",

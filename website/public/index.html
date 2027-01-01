@@ -24,9 +24,9 @@
       ></video>
     </div>
     <div class="actions">
-      <button class="cta" onclick="guide.showModal()">
-        Get started <b>↗</b>
-      </button>
+      <a class="cta" href="/install">
+        Install on iPhone <b>↗</b>
+      </a>
       <a aria-label="Join Discord" href="https://discord.gg/e7F9uBZxe"
         ><svg viewBox="0 0 24 24">
           <path
@@ -43,29 +43,6 @@
       >
     </div>
   </main>
-  <dialog id="guide">
-    <button class="close" aria-label="Close" onclick="guide.close()">×</button>
-    <img src="icon.png" alt="" />
-    <h2>Play on iPhone</h2>
-    <p>
-      superdream is in early development. For now, you’ll build it from source
-      on an Apple silicon Mac.
-    </p>
-    <ol>
-      <li>Set up Xcode 27.2 and the tools listed on GitHub.</li>
-      <li>Build and run superdream on your iPhone with iOS 18 or later.</li>
-      <li>
-        Import your own English Pokémon Emerald ROM. Once the graphics pack
-        downloads, tap <strong>Play Enhanced</strong>.
-      </li>
-    </ol>
-    <a
-      class="cta"
-      href="https://github.com/achimala/superdream#install-on-your-iphone"
-      >Open install guide ↗</a
-    >
-    <a href="https://discord.gg/e7F9uBZxe">Join Discord ↗</a>
-  </dialog>
   <script src="sky.js"></script>
   <script src="controls.js"></script>
   <script type="module" src="device.js"></script>

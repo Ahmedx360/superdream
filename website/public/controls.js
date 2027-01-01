@@ -6,7 +6,3 @@ function syncPlayback() {
 }
 motion.addEventListener("change", syncPlayback);
 syncPlayback();
-guide.onclick = (e) => {
-  if (e.target === guide && e.clientY < guide.getBoundingClientRect().top)
-    guide.close();
-};

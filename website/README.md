@@ -28,14 +28,32 @@ the hashes in `build.mjs` for any changed files, and build with
 before enabling builds that expect the new hashes. Never upload raw captures or
 game data.
 
-## Cloudflare Workers Builds
+## Deployment
 
-Use `achimala/superdream`, production branch `main`, root directory `website`,
-build command `npm run build`, and deploy command `npx wrangler deploy`.
-Limit builds to changes under `website/` and disable non-production branches.
-Deploy only the generated `dist/` assets. A manual deployment uses the same
-deploy command from this directory after a successful build with the correct
-Cloudflare account selected.
+The [Website workflow](../.github/workflows/website.yml) deploys changes under
+`website/` on `main` and supports manual runs from that branch. It uses the
+`SUPERDREAM_SITE_TOKEN` Actions secret only for the Wrangler deploy step.
+The token needs Individual Workers Editor for `superdream-site` only.
+Keep the `superdream.app/*` route in the Cloudflare dashboard so deployments
+do not need zone permissions. Keep workers.dev enabled for media retrieval.
+
+For a manual recovery deployment, run `npx wrangler deploy` from this directory
+after a successful build with the correct Cloudflare account selected.
 
 Update the changed source entries in [the license inventory](../FILE_LICENSES.json)
 and run `python3 -B tools/check_source.py` from the repository root before pushing.
+
+## Install guide
+
+The home page links to `/install`. Share `/install#windows`, `/install#mac` or
+`/install#xcode` to select a method. The guide checks public GitHub releases
+without credentials. It links the first published app tag with a matching
+uploaded IPA, including prereleases. If no IPA is public it offers the Xcode
+route. If GitHub is unavailable, it links to Releases for manual selection.
+
+Screenshots illustrate the installation steps. The Windows prerequisites and
+example signing windows show [Sideloadly](https://sideloadly.io/) and the Code
+menu shows [GitHub](https://github.com/achimala/superdream). Third-party
+interfaces and marks belong to their respective owners. The library capture
+comes from a clean iPhone simulator with no games, accounts or saves. These
+screenshots are excluded from the website code's MIT grant.
