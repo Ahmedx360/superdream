@@ -14,6 +14,25 @@ private func lookAt(_ eye: V3, _ focus: V3) -> Mat {
   let y = cross(z, x)
   return Mat(rows: [V4(x, -dot(x, eye)), V4(y, -dot(y, eye)), V4(z, -dot(z, eye)), V4(0, 0, 0, 1)])
 }
+// Keep the shadow texel grid and depth range fixed while the camera walks
+// across a room. Include the walls and the same vertical band as fitShadow.
+// Larger interiors still need the moving field projection.
+private func roomLight(width: Int, height: Int) -> Mat? {
+  let size = V3(Float(width), 0, Float(height))
+  let center = (size - V3(1, 0, 1)) * 0.5 + V3(0, 2, 0)
+  let view = lookAt(center + V3(32.4, 20, 8.6), center)
+  let bounds = size + V3(3, 6, 3)
+  let axes = view.transpose.columns
+  func span(_ axis: V4) -> Float {
+    dot(abs(V3(axis.x, axis.y, axis.z)), bounds)
+  }
+  let x = span(axes.0), y = span(axes.1)
+  guard x <= 38, y <= 33, span(axes.2) <= 64 else { return nil }
+  return Mat(rows: [
+    V4(2 / x, 0, 0, 0), V4(0, 2 / y, 0, 0), V4(0, 0, -1 / 72, 0), V4(0, 0, 0, 1),
+  ]) * view
+}
+
 private let sun: Mat = {
   let center = V3(10, 0, 9)
   let ortho = Mat(rows: [
@@ -2381,7 +2400,11 @@ final class Renderer {
             (1 - u) * (1 - u) * projection)
         }
       }
-      if useRegions {
+      if useRegions, interior, let map, map.links.isEmpty,
+        let light = roomLight(width: map.width, height: map.height)
+      {
+        frame.common.light = light
+      } else if useRegions {
         var view = transform.active ? level : frame
         fitShadow(&view)
         frame.common.light = view.common.light
