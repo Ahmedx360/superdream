@@ -4474,7 +4474,7 @@
     },
     "ios/Packages/Emerald/Sources/Session.swift": {
       "license": "PolyForm-Noncommercial-1.0.0",
-      "sha256": "5552d1ece87952e91d9b366b801bacc0ab664fe0db151f4a6c76cd82bf007e6d",
+      "sha256": "aeca04a484a66c492b3d4ddb7913040b92d1e9985ec30a05d0964b1d2a6d082b",
       "source": "ios/Packages/Emerald/Sources/Session.swift"
     },
     "ios/Packages/Emerald/Sources/SeviperRig.swift": {
@@ -5172,6 +5172,11 @@
       "sha256": "b87e3740aa48f775bf00e3e821772b08b59e45ab639d115ab385c4a8dc14c5db",
       "source": "ios/Packages/Emerald/Terrain.swift"
     },
+    "ios/Packages/Emerald/Tests/BattleMenus.c": {
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "sha256": "2630576af5c4357e16a6dda0b256b8d164725abf8324f0b6e98948cf27624bd9",
+      "source": "ios/Packages/Emerald/Tests/BattleMenus.c"
+    },
     "ios/Packages/Emerald/Tests/ItemStorage.c": {
       "license": "PolyForm-Noncommercial-1.0.0",
       "sha256": "58dc79e38b17ed5e44129b5c3b07ee28cf57828bb933ce5ecd4c98b86f8c1ba1",
@@ -5289,7 +5294,7 @@
     },
     "ios/Platform/Engine/Session.swift": {
       "license": "MIT",
-      "sha256": "39cfa6cd8952362a32d523cb4df481c1bee3ee81ad859692f715c04677673669",
+      "sha256": "e8619cfa312f82c5e3b887217b078f4a98b4fe6d87cb1a508f6b00d25de61d43",
       "source": "ios/Platform/Engine/Session.swift"
     },
     "ios/Platform/Engine/World.swift": {
@@ -5394,7 +5399,7 @@
     },
     "ios/Tests/SessionProbe.swift": {
       "license": "MIT",
-      "sha256": "7f58d0c649ad8d4f781ec0086540433ab5256310c1c3918ace6be2fecca30988",
+      "sha256": "281e3b1e3eedd1eba06a38187e3e8ef8fecfe069ecdeb7c0e5c973858cc3ddb8",
       "source": "ios/Tests/SessionProbe.swift"
     },
     "ios/Tests/test_content_store.py": {
@@ -5404,7 +5409,7 @@
     },
     "ios/Tests/test_emerald.py": {
       "license": "MIT",
-      "sha256": "46cfb3031695732d6f842270530fd21dcc6086cfe9c53c51cf042a35a5832600",
+      "sha256": "3d063b9f0e90e7e10027693db3533a79f0561f1e5c4f21d2cfdce4c4d71fddac",
       "source": "ios/Tests/test_emerald.py"
     },
     "ios/Tests/test_pack_download.py": {
@@ -5414,7 +5419,7 @@
     },
     "ios/Tests/test_session.py": {
       "license": "MIT",
-      "sha256": "2621574a0c4d90c709ccef80c3640f67b3f1050684e22b4c22867bcd97548eaa",
+      "sha256": "a29a9fd4a290e2f280227fd478fa738508bca1dd91e06c7123f801bf08ef4be5",
       "source": "ios/Tests/test_session.py"
     },
     "ios/Tools/EMERALD-MODELS.md": {

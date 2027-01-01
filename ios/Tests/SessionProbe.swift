@@ -29,8 +29,13 @@ import Foundation
       case "change":
         for key: Int32 in [2, 2, 2, 2, 0, 0, 0, 0] { session.step(key) }
       case "save": try session.save()
+      case "marked":
+        try session.save()
+        let resume = root.appendingPathComponent(item.id + "-v1.state")
+        let save = root.appendingPathComponent(item.id + ".sav")
+        try QuickResume.write(Data(contentsOf: resume), to: resume, save: save)
       case "packaged":
-        // Packaged players write the same file, without recording the battery save.
+        // Legacy packaged players wrote the same file, without recording the battery save.
         let resume = root.appendingPathComponent(item.id + "-v1.state")
         let previous = resume.appendingPathExtension("previous")
         try FileManager.default.moveItem(at: resume, to: previous)

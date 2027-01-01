@@ -224,7 +224,11 @@ private func identity(_ file: URL) throws -> String {
 /// it would bring back older progress, and the next in-game save would overwrite
 /// the newer one. An extended attribute on the resume records that save, so the
 /// state format stays the same and replacing the file replaces both together.
-private enum QuickResume {
+public enum QuickResume {
+  public static func write(_ data: Data, to resume: URL, save: URL) throws {
+    try write(data, to: resume, battery: digest(save))
+  }
+
   private static let attribute = "com.superdream.battery"
 
   static func digest(_ battery: URL) throws -> Data {

@@ -19,3 +19,9 @@ class EmeraldTests(unittest.TestCase):
     def test_item_storage(self):
         self.probe("clang", "-ISources", "-I../../Platform/Core",
                    "Tests/ItemStorage.c", "Sources/Storage.c")
+
+    def test_battle_menus(self):
+        for menu in ("TEST_BAG", "TEST_PARTY"):
+            with self.subTest(menu=menu):
+                self.probe("clang", "-O2", "-Wl,-dead_strip", "-D" + menu,
+                           "-ISources", "-I../../Platform/Core", "Tests/BattleMenus.c")

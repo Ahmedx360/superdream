@@ -171,6 +171,18 @@ class Session(unittest.TestCase):
                 os.utime(save, (made - 60, made - 60))
                 self.assertIn("older than your in-game save", self.play("close"))
 
+    def test_marked_package_resume_detects_same_second_save(self):
+        self.play("60", "press", "60", "marked", "crash")
+        self.play("handover")
+        made = self.file("-v1.state").stat().st_mtime
+        save = self.file(".sav")
+        data = bytearray(save.read_bytes())
+        data[0] ^= 1
+        save.write_bytes(data)
+        os.utime(save, (made, made))
+        self.play("handover")
+        self.assertFalse(list(self.storage.glob("*-v1.state")))
+
     def test_packaged_player_gets_no_outdated_quick_resume(self):
         def resumes():
             self.play("handover")
