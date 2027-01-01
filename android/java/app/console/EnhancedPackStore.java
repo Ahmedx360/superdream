@@ -18,6 +18,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.security.DigestInputStream;
@@ -155,7 +156,7 @@ final class EnhancedPackStore {
                 throw new IOException("Only complete base graphics packs can be installed here.");
             }
             JSONObject archiveRights = header.optJSONObject("rights");
-            if (expectedRights != null && (archiveRights == null || !archiveRights.similar(expectedRights))) {
+            if (expectedRights != null && (archiveRights == null || !rightsEqual(archiveRights, expectedRights))) {
                 throw new IOException("The archive's license information does not match the signed catalog.");
             }
             JSONArray files = header.getJSONArray("files");
@@ -238,6 +239,17 @@ final class EnhancedPackStore {
         } finally {
             if (!published) deleteTree(staging);
         }
+    }
+
+    private static boolean rightsEqual(JSONObject a, JSONObject b) {
+        if (a.length() != b.length()) return false;
+        java.util.Iterator<String> keys = a.keys();
+        while (keys.hasNext()) {
+            String key = keys.next();
+            Object left = a.opt(key), right = b.opt(key);
+            if (!(left instanceof String) || !(right instanceof String) || !left.equals(right)) return false;
+        }
+        return true;
     }
 
     private static void writePointer(File parent, String generation, int graphicsVersion) throws IOException {
