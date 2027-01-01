@@ -124,8 +124,8 @@ final class EnhancedSceneView extends GLSurfaceView {
 
         SceneRenderer(File root, ErrorListener errors) { this.root = root; this.errors = errors; }
 
-        @Override public void onSurfaceCreated(javax.microedition.khronos.egl.EGLConfig config,
-                                               javax.microedition.khronos.opengles.GL10 unused) {
+        @Override public void onSurfaceCreated(javax.microedition.khronos.opengles.GL10 unused,
+                                               javax.microedition.khronos.egl.EGLConfig config) {
             GLES30.glClearColor(0.08f, 0.12f, 0.17f, 1);
             GLES30.glEnable(GLES30.GL_DEPTH_TEST);
             GLES30.glDepthFunc(GLES30.GL_LEQUAL);
