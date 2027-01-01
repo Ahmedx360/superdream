@@ -1,0 +1,66 @@
+{
+  "fill": {
+    "solid": "extended-srgb:0.40500,0.21500,0.88000,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Keys",
+      "layers": [
+        {
+          "image-name": "Keys.svg",
+          "name": "Keys",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.55
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.08
+      }
+    },
+    {
+      "name": "Sky",
+      "layers": [
+        {
+          "image-name": "Sky.svg",
+          "name": "Sky",
+          "glass": true
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.38
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.02
+      }
+    },
+    {
+      "name": "Shell",
+      "layers": [
+        {
+          "image-name": "Shell.svg",
+          "name": "Shell",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}
