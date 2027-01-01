@@ -2,18 +2,24 @@ package app.console;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.OpenableColumns;
 import android.view.*;
 import android.widget.*;
 import java.io.*;
 import java.nio.file.Files;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public final class MainActivity extends Activity {
     private static final int ROM = 1, SAVE_IN = 2, SAVE_OUT = 3, GRAPHICS_PACK = 4;
@@ -24,6 +30,10 @@ public final class MainActivity extends Activity {
     private Session session;
     private Player player;
     private boolean resumed;
+    private boolean automaticGraphicsStarted;
+    private boolean manualGraphicsRunning;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private final ExecutorService graphicsWorker = Executors.newSingleThreadExecutor();
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -105,7 +115,9 @@ public final class MainActivity extends Activity {
             row.setBackground(pill(0xff2a1a4a, dp(18)));
             row.addView(text(g.title, 18, 0xffffffff));
             String kind = g.rom.getName().substring(41).toUpperCase(java.util.Locale.ROOT);
-            row.addView(text(kind + (saves.resume(g).exists() ? " · Quick resume ready" : "") + " · Hold for saves", 12, 0xffb9a8d9));
+            String graphics = EMERALD_REVISION.equals(g.key)
+                && EnhancedPackStore.activeRoot(getFilesDir(), g.key) != null ? " · 3D graphics ready" : "";
+            row.addView(text(kind + (saves.resume(g).exists() ? " · Quick resume ready" : "") + graphics + " · Hold for saves", 12, 0xffb9a8d9));
             row.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { start(g); } });
             row.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { options(g); return true; } });
             add(column, row, 12);
@@ -116,12 +128,13 @@ public final class MainActivity extends Activity {
         scroll.setFitsSystemWindows(true);
         scroll.addView(column);
         setContentView(scroll);
+        scheduleAutomaticGraphicsCheck();
     }
 
     private void options(final Saves.Game g) {
         final boolean emerald = EMERALD_REVISION.equals(g.key);
         String[] items = emerald
-            ? new String[] {"Export .sav", "Import .sav", "Start from in-game save", "Delete game and saves", "Import 3D graphics pack", "Preview 3D world"}
+            ? new String[] {"Export .sav", "Import .sav", "Start from in-game save", "Delete game and saves", "Check GitHub for 3D graphics", "Import 3D graphics pack", "Preview 3D world"}
             : new String[] {"Export .sav", "Import .sav", "Start from in-game save", "Delete game and saves"};
         new AlertDialog.Builder(this).setTitle(g.title).setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface dialog, int which) {
             chosen = g;
@@ -137,16 +150,115 @@ public final class MainActivity extends Activity {
             } else if (which == 3) {
                 confirm("Delete " + g.title + " and its saves from this app?", new Runnable() { public void run() { saves.delete(g); showLibrary(); } });
             } else if (which == 4) {
-                pick(GRAPHICS_PACK);
+                confirmGraphicsCheck(g);
             } else if (which == 5) {
+                pick(GRAPHICS_PACK);
+            } else if (which == 6) {
                 preview3D(g);
             }
         } }).show();
     }
 
+
+    private void scheduleAutomaticGraphicsCheck() {
+        if (automaticGraphicsStarted || player != null || !GraphicsPackUpdater.isUnmeteredWifi(this)) return;
+        Saves.Game emerald = null;
+        for (Saves.Game game : saves.list()) {
+            if (EMERALD_REVISION.equals(game.key)) { emerald = game; break; }
+        }
+        if (emerald == null) return;
+        SharedPreferences preferences = getSharedPreferences("graphics-updates", MODE_PRIVATE);
+        String key = "last-check-" + emerald.key;
+        long now = System.currentTimeMillis() / 1000L;
+        if (now - preferences.getLong(key, 0) < 86400L) return;
+        final Saves.Game target = emerald;
+        automaticGraphicsStarted = true;
+        preferences.edit().putLong(key, now).apply();
+        graphicsWorker.execute(new Runnable() {
+            @Override public void run() {
+                try {
+                    GraphicsPackUpdater.Outcome outcome = GraphicsPackUpdater.checkAndInstall(
+                        getApplicationContext(), getFilesDir(), target.key, true, null);
+                    if (outcome.installed) {
+                        mainHandler.post(new Runnable() {
+                            @Override public void run() {
+                                say("Official Emerald 3D graphics downloaded over Wi-Fi.");
+                                if (player == null) showLibrary();
+                            }
+                        });
+                    }
+                } catch (Exception ignored) {
+                    // Offline, interrupted, low-storage and verification failures are retried
+                    // on a later daily check. The previous active generation is left untouched.
+                }
+            }
+        });
+    }
+
+    private void confirmGraphicsCheck(final Saves.Game game) {
+        confirm("Check the official graphics catalog and install a newer Emerald pack? "
+            + "The download can be several hundred megabytes. Automatic downloads use unmetered Wi-Fi only; "
+            + "this manual check uses your current connection.", new Runnable() {
+                @Override public void run() { startManualGraphicsCheck(game); }
+            });
+    }
+
+    private void startManualGraphicsCheck(final Saves.Game game) {
+        if (manualGraphicsRunning) { say("A graphics download is already running."); return; }
+        manualGraphicsRunning = true;
+        final ProgressDialog progress = new ProgressDialog(this);
+        progress.setTitle("3D graphics");
+        progress.setMessage("Verifying the official graphics catalog…");
+        progress.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+        progress.setIndeterminate(true);
+        progress.setMax(1000);
+        progress.setCancelable(false);
+        progress.show();
+        graphicsWorker.execute(new Runnable() {
+            @Override public void run() {
+                GraphicsPackUpdater.Outcome outcome = null;
+                String failure = null;
+                try {
+                    outcome = GraphicsPackUpdater.checkAndInstall(
+                        getApplicationContext(), getFilesDir(), game.key, false,
+                        new GraphicsPackUpdater.Listener() {
+                            @Override public void onProgress(final long transferred, final long total,
+                                                             final String currentPart) {
+                                mainHandler.post(new Runnable() {
+                                    @Override public void run() {
+                                        if (!progress.isShowing()) return;
+                                        progress.setIndeterminate(false);
+                                        progress.setMax(1000);
+                                        progress.setProgress(total <= 0 ? 0
+                                            : (int) Math.min(1000L, transferred * 1000L / total));
+                                        progress.setMessage("Downloading official graphics pack…");
+                                    }
+                                });
+                            }
+                        });
+                } catch (Exception e) {
+                    failure = e.getMessage() == null ? "Graphics download failed." : e.getMessage();
+                }
+                final GraphicsPackUpdater.Outcome result = outcome;
+                final String error = failure;
+                mainHandler.post(new Runnable() {
+                    @Override public void run() {
+                        manualGraphicsRunning = false;
+                        if (progress.isShowing()) progress.dismiss();
+                        if (error != null) say(error);
+                        else if (result != null) {
+                            say(result.message);
+                            if (result.installed) showLibrary();
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     private void preview3D(Saves.Game game) {
         File root = EnhancedPackStore.activeRoot(getFilesDir(), game.key);
-        if (root == null) { say("Import a matching Emerald .prismpack first."); return; }
+        if (root == null) { say("Use “Check GitHub for 3D graphics” on an unmetered Wi-Fi connection, or import a matching pack."); return; }
         startActivity(new Intent(this, EnhancedPreviewActivity.class).putExtra("revision", game.key));
     }
 
