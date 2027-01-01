@@ -1,7 +1,7 @@
 name: Android
 on:
   push:
-    branches: [claude/android-port]
+    branches: [claude/android-port, feature/android-3d-enhancements]
   workflow_dispatch:
 permissions:
   contents: read
