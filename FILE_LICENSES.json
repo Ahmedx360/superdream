@@ -5521,6 +5521,61 @@
       "license": "MIT",
       "sha256": "47743229adf0eb8939f0b048d16d406d26aee9a7ffb30cab8c64f849aa6ecf01",
       "source": "tools/licensing/check_source.py"
+    },
+    "website/.gitignore": {
+      "license": "MIT",
+      "sha256": "4dbcd6497a1289b43a67d7ee7a7f59c95ffee584cc2f93f85173244703481918",
+      "source": "website/.gitignore"
+    },
+    "website/README.md": {
+      "license": "MIT",
+      "sha256": "f8f0fe881ed48b4cafacf033d7bc18248e754d0a05448b7b4a709252d41c7e0d",
+      "source": "website/README.md"
+    },
+    "website/build.mjs": {
+      "license": "MIT",
+      "sha256": "617db6e7b5620d77a6d6f551325996d50d462810ca14080fe801a9e7692e5ddd",
+      "source": "website/build.mjs"
+    },
+    "website/package-lock.json": {
+      "license": "MIT",
+      "sha256": "15ab9f83ce028cd900a91ad379fa932dd3334a3128b6c9e89c5b4b0a9ae27f98",
+      "source": "website/package-lock.json"
+    },
+    "website/package.json": {
+      "license": "MIT",
+      "sha256": "7874f9bd576b968d45892e97bb67abfadc0bd5020b8f77e47b03746e6bf520a3",
+      "source": "website/package.json"
+    },
+    "website/public/controls.js": {
+      "license": "MIT",
+      "sha256": "11e445f85ce123048582b2ae31ed1a5c99d03f72ffc32bd4ff6f4601ae5554fa",
+      "source": "website/public/controls.js"
+    },
+    "website/public/device.js": {
+      "license": "MIT",
+      "sha256": "de41174f95649d496a059cd62789a91e55530295cbc84c667e4fba12031f6600",
+      "source": "website/public/device.js"
+    },
+    "website/public/index.html": {
+      "license": "MIT",
+      "sha256": "077a0949bf4b48d307271f2c307aad52e8131fd012a452ad7c7d7df744027abe",
+      "source": "website/public/index.html"
+    },
+    "website/public/sky.js": {
+      "license": "MIT",
+      "sha256": "71a5bc81746353d188ed79c7159866c078583dc2efa9c99a8af5f9cdc3e5a5fe",
+      "source": "website/public/sky.js"
+    },
+    "website/public/style.css": {
+      "license": "MIT",
+      "sha256": "0cf89785d71b10818c926ba7f6172f3ffde361fd92a4e4c637e42620582ffe09",
+      "source": "website/public/style.css"
+    },
+    "website/wrangler.jsonc": {
+      "license": "MIT",
+      "sha256": "b669472242bfa937b59b0d904c6789019beaf220a1e9000af0bf1a4c8295d5f7",
+      "source": "website/wrangler.jsonc"
     }
   },
   "inventory": {

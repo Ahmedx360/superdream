@@ -1,0 +1,41 @@
+# superdream.app
+
+The landing page is independent of the iOS build. Edit the HTML, CSS and JavaScript in
+`public/`. To preview it with Node.js 22 and npm, run the following from `website/`.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+python3 -m http.server 4783 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local preview](http://127.0.0.1:4783/). The build copies the two Three.js
+modules and their MIT license from the locked npm package. The official icon remains
+subject to [the project trademark policy](../TRADEMARKS.md).
+
+## Media and recovery
+
+The production Worker serves the page, icon, poster and video together. The build
+fetches `icon.png`, `forest.jpg` and `overworld.mp4` from the current deployment's
+workers.dev address and checks their SHA-256 hashes before rebuilding `dist/`.
+The poster is the first frame of the gameplay recording. Keep both out of Git
+because they include third-party game artwork.
+
+Keep a separate backup of these three files before replacing or retiring the Worker.
+For recovery or a media update, put all three in a directory outside Git, update
+the hashes in `build.mjs` for any changed files, and build with
+`MEDIA_DIR=/absolute/path/to/media npm run build`. Deploy that build manually
+before enabling builds that expect the new hashes. Never upload raw captures or
+game data.
+
+## Cloudflare Workers Builds
+
+Use `achimala/superdream`, production branch `main`, root directory `website`,
+build command `npm run build`, and deploy command `npx wrangler deploy`.
+Limit builds to changes under `website/` and disable non-production branches.
+Deploy only the generated `dist/` assets. A manual deployment uses the same
+deploy command from this directory after a successful build with the correct
+Cloudflare account selected.
+
+Update the changed source entries in [the license inventory](../FILE_LICENSES.json)
+and run `python3 -B tools/check_source.py` from the repository root before pushing.
