@@ -123,8 +123,8 @@ final class GraphicsPackUpdater {
             return new Outcome(false, "Automatic graphics downloads only run on unmetered Wi-Fi.");
         }
 
-        byte[] catalogBytes = fetchSmall(new URL(CATALOG), (int) MAX_CATALOG, false);
-        byte[] signature = fetchSmall(new URL(CATALOG + ".sig"), 64, true);
+        byte[] catalogBytes = fetchSmall(context, new URL(CATALOG), (int) MAX_CATALOG, false, automatic);
+        byte[] signature = fetchSmall(context, new URL(CATALOG + ".sig"), 64, true, automatic);
         verifyCatalog(catalogBytes, signature);
 
         JSONObject catalog = new JSONObject(new String(catalogBytes, "UTF-8"));
@@ -136,7 +136,7 @@ final class GraphicsPackUpdater {
         JSONObject entry = packs == null ? null : packs.optJSONObject(revision);
         if (entry == null) return new Outcome(false, "No official 3D graphics pack is published for this game.");
 
-        Release release = parseRelease(entry, catalogVersion);
+        Release release = parseRelease(context, entry, catalogVersion);
         String activeGeneration = EnhancedPackStore.activeGeneration(appFiles, revision);
         int activeVersion = EnhancedPackStore.activeVersion(appFiles, revision);
         if (release.generation.equals(activeGeneration)) {
@@ -178,7 +178,7 @@ final class GraphicsPackUpdater {
                     }
                     Part part = release.parts.get(i);
                     File transfer = new File(work, "part-" + i);
-                    downloadWithRetry(part, transfer, automatic, offset, transferTotal, listener);
+                    downloadWithRetry(context, part, transfer, automatic, offset, transferTotal, listener);
                     if (catalogVersion == 1) {
                         appendLiteral(transfer, output, archiveHash);
                     } else {
@@ -207,7 +207,7 @@ final class GraphicsPackUpdater {
         }
     }
 
-    private static Release parseRelease(JSONObject value, int catalogVersion) throws Exception {
+    private static Release parseRelease(Context context, JSONObject value, int catalogVersion) throws Exception {
         String generation = value.getString("generation");
         String sha = value.getString("sha256");
         long bytes = value.getLong("bytes");
@@ -221,7 +221,7 @@ final class GraphicsPackUpdater {
             throw new IOException("The signed graphics release metadata is invalid.");
         }
         validateRights(rights);
-        validateMinimumApp(value.optString("minimumApp", null));
+        validateMinimumApp(context, value.optString("minimumApp", null));
         List<Part> parts = new ArrayList<>();
         Set<String> urls = new HashSet<>();
         long sum = 0;
@@ -282,18 +282,18 @@ final class GraphicsPackUpdater {
         }
     }
 
-    private static void validateMinimumApp(String minimum) throws Exception {
+    private static void validateMinimumApp(Context context, String minimum) throws Exception {
         if (minimum == null || minimum.isEmpty()) return;
         if (!minimum.matches("[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}")) {
             throw new IOException("The graphics release has an invalid app requirement.");
         }
         String app;
         try {
-            app = android.app.Application.class.getPackage().getName();
-            app = null;
-        } catch (Exception ignored) { app = null; }
-        // The package version is fixed in AndroidManifest.xml for this port.
-        app = "0.1.0";
+            app = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+            app = "0.0.0";
+        }
+        if (app == null || !app.matches("[0-9]{1,6}\\.[0-9]{1,6}\\.[0-9]{1,6}")) app = "0.0.0";
         if (compareVersion(app, minimum) < 0) {
             throw new IOException("Update the Android app before installing this graphics pack.");
         }
@@ -336,8 +336,8 @@ final class GraphicsPackUpdater {
         if (!verifier.verify(signature)) throw new IOException("The graphics catalog signature could not be verified. No files were installed.");
     }
 
-    private static byte[] fetchSmall(URL url, int limit, boolean exact) throws IOException {
-        HttpURLConnection connection = open(url);
+    private static byte[] fetchSmall(Context context, URL url, int limit, boolean exact, boolean automatic) throws IOException {
+        HttpURLConnection connection = open(context, url, automatic);
         try {
             long length = connection.getContentLengthLong();
             if (length > limit || (exact && length >= 0 && length != limit)) {
@@ -353,13 +353,26 @@ final class GraphicsPackUpdater {
         }
     }
 
-    private static HttpURLConnection open(URL endpoint) throws IOException {
+    private static HttpURLConnection open(Context context, URL endpoint, boolean automatic) throws IOException {
         URL current = endpoint;
+        Network boundNetwork = null;
+        if (automatic) {
+            ConnectivityManager manager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+            Network active = manager == null ? null : manager.getActiveNetwork();
+            NetworkCapabilities caps = active == null || manager == null ? null : manager.getNetworkCapabilities(active);
+            if (active == null || caps == null || !caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                || !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                || !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)) {
+                throw new IOException("Automatic graphics downloads require unmetered Wi-Fi.");
+            }
+            boundNetwork = active;
+        }
         for (int redirects = 0; redirects <= 4; redirects++) {
             if (!safeHttps(current) || !allowedHost(current.getHost())) {
                 throw new IOException("The graphics server redirected to an untrusted host.");
             }
-            HttpURLConnection connection = (HttpURLConnection) current.openConnection();
+            HttpURLConnection connection = (HttpURLConnection) (boundNetwork == null
+                ? current.openConnection() : boundNetwork.openConnection(current));
             connection.setInstanceFollowRedirects(false);
             connection.setConnectTimeout(20000);
             connection.setReadTimeout(120000);
@@ -408,14 +421,15 @@ final class GraphicsPackUpdater {
             && url.getHost() != null && url.getHost().length() <= 253;
     }
 
-    private static void downloadWithRetry(Part part, File output, boolean automatic,
+    private static void downloadWithRetry(Context context, Part part, File output, boolean automatic,
                                           long offset, long total, Listener listener) throws Exception {
         long[] delays = {1000, 2000, 4000, 8000};
         IOException last = null;
         for (int attempt = 0; attempt <= delays.length; attempt++) {
             if (output.exists()) output.delete();
             try {
-                downloadPart(part, output, offset, total, listener);
+                if (automatic && !isUnmeteredWifi(context)) throw new IOException("Automatic graphics downloads require unmetered Wi-Fi.");
+                downloadPart(context, part, output, automatic, offset, total, listener);
                 return;
             } catch (IOException e) {
                 last = e;
@@ -425,18 +439,17 @@ final class GraphicsPackUpdater {
                     Thread.currentThread().interrupt();
                     throw new IOException("Graphics download was interrupted.", interrupted);
                 }
-                if (automatic) {
-                    // Do not retry over cellular or a metered hotspot.
-                    // The caller rechecks Wi-Fi before starting the next part.
+                if (automatic && !isUnmeteredWifi(context)) {
+                    throw new IOException("Wi-Fi disconnected or became metered during the graphics download.", e);
                 }
             }
         }
         throw last == null ? new IOException("Graphics part download failed.") : last;
     }
 
-    private static void downloadPart(Part part, File output, long offset, long total,
-                                     Listener listener) throws IOException {
-        HttpURLConnection connection = open(new URL(part.url));
+    private static void downloadPart(Context context, Part part, File output, boolean automatic,
+                                     long offset, long total, Listener listener) throws IOException {
+        HttpURLConnection connection = open(context, new URL(part.url), automatic);
         MessageDigest digest = sha256();
         long count = 0;
         try {
