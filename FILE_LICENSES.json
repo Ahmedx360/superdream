@@ -149,7 +149,7 @@
     },
     "ios/Console/ConsoleController.swift": {
       "license": "MIT",
-      "sha256": "77b482586e4365d3a5f4f4c948cdccdd5a9032b73175d7a1ad027512fa089d14",
+      "sha256": "4f836509f1627076b954a067be195f514ab716e3091f1b1ca504e18030664cb7",
       "source": "ios/Console/ConsoleController.swift"
     },
     "ios/Console/ContentStore.swift": {
@@ -1084,7 +1084,7 @@
     },
     "ios/Console/build.py": {
       "license": "MIT",
-      "sha256": "f3c54e54e53660144c375834503201d2b9c4216d7d2097f9a0d419c5166126d6",
+      "sha256": "b76684df58b4b51d66481f027befcb06d1bc0c20dd55ae34b8eaa77b549569b0",
       "source": "ios/Console/build.py"
     },
     "ios/Import/GLB/DracoBridge.cpp": {
@@ -5284,7 +5284,7 @@
     },
     "ios/Platform/Engine/Session.swift": {
       "license": "MIT",
-      "sha256": "a6c5af94823afa41ebf98a35c2c25f7707cc43a0416a92ca11090a7499891c9c",
+      "sha256": "39cfa6cd8952362a32d523cb4df481c1bee3ee81ad859692f715c04677673669",
       "source": "ios/Platform/Engine/Session.swift"
     },
     "ios/Platform/Engine/World.swift": {
@@ -5387,6 +5387,11 @@
       "sha256": "4398d517ed6e9d998b5af2c58ac63c4d4a2e0d4421daa3c0ad05c7d5fbd7fe78",
       "source": "ios/Tests/PackDownloadProbe.swift"
     },
+    "ios/Tests/SessionProbe.swift": {
+      "license": "MIT",
+      "sha256": "7f58d0c649ad8d4f781ec0086540433ab5256310c1c3918ace6be2fecca30988",
+      "source": "ios/Tests/SessionProbe.swift"
+    },
     "ios/Tests/test_content_store.py": {
       "license": "MIT",
       "sha256": "fa0ac37c58d987e332d40135e32d786dd288468f7f6eb052286508dd1ab0e4e9",
@@ -5396,6 +5401,11 @@
       "license": "MIT",
       "sha256": "f5f7a6543004c6ddcc2d11176c4a5772e0459e8a9767cc46eb8b83459e436d1f",
       "source": "ios/Tests/test_pack_download.py"
+    },
+    "ios/Tests/test_session.py": {
+      "license": "MIT",
+      "sha256": "2621574a0c4d90c709ccef80c3640f67b3f1050684e22b4c22867bcd97548eaa",
+      "source": "ios/Tests/test_session.py"
     },
     "ios/Tools/EMERALD-MODELS.md": {
       "license": "PolyForm-Noncommercial-1.0.0",
