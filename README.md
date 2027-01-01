@@ -12,7 +12,20 @@ superdream is an iOS emulator that gives classic games modern graphics, starting
 
 ## Install on your iPhone
 
-For now you’ll need iOS 18 or later and an Apple silicon Mac with Xcode 27.2, the Metal toolchain, Python 3.9+, CMake and XcodeGen.
+You need iOS 18 or later. Choose an IPA you sign yourself or build from source.
+
+### Windows or Mac with Sideloadly
+
+1. On your computer, open [Releases](https://github.com/achimala/superdream/releases). Look for a stable **app-v** release with a `.ipa` attachment. Skip graphics releases. If there is no IPA yet, use the source instructions below.
+2. Download the IPA and `SHA256SUMS`. On Windows, run `Get-FileHash .\superdream-0.1.0.ipa` in PowerShell with the downloaded filename. Compare the SHA-256 value with its entry in `SHA256SUMS`.
+3. Install [Sideloadly](https://sideloadly.io/) and its listed prerequisites. Connect your iPhone by USB, trust your computer, select the phone in Sideloadly, drag in the IPA, enter your Apple Account and click **Start**. Follow the device prompts for developer trust and Developer Mode if required.
+4. With a free account, refresh the signature every seven days. Keep Sideloadly set up for automatic refresh or re-sign before expiry.
+
+**Updating** — Export in-game saves first. Install the new IPA over the existing app with the same Apple Account and bundle identifier. If prompted to delete the app, stop and check your signing settings. Deleting it removes local data. Refreshing a signature alone doesn’t download a new app version.
+
+### Mac with Xcode
+
+You’ll need an Apple silicon Mac with Xcode 27.2, the Metal toolchain, Python 3.9+, CMake and XcodeGen.
 
 1. Download the source from [GitHub](https://github.com/achimala/superdream) using **Code → Download ZIP** and unzip it. Open Terminal in the folder containing `setup` and run
 

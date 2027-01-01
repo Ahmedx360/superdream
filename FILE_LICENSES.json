@@ -17,6 +17,11 @@
       "sha256": "3f28225fccf89c51d66066a2632b522e3a42ca2cd459bed0c47e638903d06dfa",
       "source": ".github/PULL_REQUEST_TEMPLATE.md"
     },
+    ".github/workflows/release.yml": {
+      "license": "MIT",
+      "sha256": "99ab0c43c0316e3e5aa494e153ecf6371b37c2f7db654b1023d7842b2d8ce75c",
+      "source": ".github/workflows/release.yml"
+    },
     ".github/workflows/source.yml": {
       "license": "MIT",
       "sha256": "406b1b9cd82a2024c0f29ffb309b10793960af7f3b88b8092424c06fd1fbc152",
@@ -39,7 +44,7 @@
     },
     "DEPENDENCY_REBUILD.md": {
       "license": "MIT",
-      "sha256": "75c5638beaec46bb99f93e225510d3cafcd456fe12bafedb1e69a1c72fd36397",
+      "sha256": "66fa76970f86a6fca03c8846c5097bcd025d904ccc2eb8b70d76707e815ff023",
       "source": "tools/licensing/REBUILD.md"
     },
     "LICENSE": {
@@ -69,8 +74,13 @@
     },
     "README.md": {
       "license": "MIT",
-      "sha256": "342d2fe9db485012560c89dbec3e943908c936fc273cc3b69c3ecbd0fac4ad6d",
+      "sha256": "dacdbcb0434946c713997b090fa0b3c4797df14c1ec8dfa2c58e96cbaeab7058",
       "source": "README.md"
+    },
+    "RELEASE.md": {
+      "license": "MIT",
+      "sha256": "f6de510f6427a2040b2459fc0465e4dcb5df36936734c129cdb18dd1ad82c24b",
+      "source": "RELEASE.md"
     },
     "REVISION": {
       "license": "MIT",
@@ -129,12 +139,12 @@
     },
     "ios/Console/AppSettings.swift": {
       "license": "MIT",
-      "sha256": "1afaa59d625119d03a9d518bb64dc96e53e5a957c3547f8abdba7655f6d09950",
+      "sha256": "e1cc3b61a706dfb40b657ecb356f05596022d5a3cdd2af7c8233a8b51a4746a2",
       "source": "ios/Console/AppSettings.swift"
     },
     "ios/Console/AppUpdates.swift": {
       "license": "MIT",
-      "sha256": "f18d44c2b4a348d3dba97c3df8e20fa4df1a1d5f8a322ec00a69610448081782",
+      "sha256": "932298f0130e6009cf08e59cf08c007aa2793d4405e722c796f3210c26e5e0e9",
       "source": "ios/Console/AppUpdates.swift"
     },
     "ios/Console/ArtworkGallery.swift": {
@@ -5382,10 +5392,20 @@
       "sha256": "792e283c334c339e95a72b16bf437afce388e14f9a63df96e3166900a7c9ebcd",
       "source": "ios/Tests/ContentStoreProbe.swift"
     },
+    "ios/Tests/ReleaseProbe.swift": {
+      "license": "MIT",
+      "sha256": "43ea71593b31712be929a0a201974326b89bc2e39f7818df75e2327ed4428ebb",
+      "source": "ios/Tests/ReleaseProbe.swift"
+    },
     "ios/Tests/test_content_store.py": {
       "license": "MIT",
       "sha256": "fa0ac37c58d987e332d40135e32d786dd288468f7f6eb052286508dd1ab0e4e9",
       "source": "ios/Tests/test_content_store.py"
+    },
+    "ios/Tests/test_release.py": {
+      "license": "MIT",
+      "sha256": "cdc6372ec71b1cdf7e04796b0d1208806e786014f029c72f072f64c180091029",
+      "source": "ios/Tests/test_release.py"
     },
     "ios/Tools/EMERALD-MODELS.md": {
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -5486,6 +5506,11 @@
       "license": "MIT",
       "sha256": "47743229adf0eb8939f0b048d16d406d26aee9a7ffb30cab8c64f849aa6ecf01",
       "source": "tools/licensing/check_source.py"
+    },
+    "tools/release_ipa.py": {
+      "license": "MIT",
+      "sha256": "e82332faf6a7610f8e9cfd8c57ed61b1dc5062485819988cf4a35082eaedb5d6",
+      "source": "tools/release_ipa.py"
     }
   },
   "inventory": {
