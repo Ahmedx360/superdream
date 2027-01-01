@@ -375,6 +375,7 @@ public final class MainActivity extends Activity {
         super.onResume();
         resumed = true;
         if (player != null) player.resume();
+        else scheduleAutomaticGraphicsCheck();
     }
 
     @Override protected void onPause() {
